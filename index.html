@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIデザインモック｜PRIME CHANGE 人事評価・タレントマネジメント</title>
+<style>
+/* =========================================================
+   UIデザインモック（docs/requirements.md の画面 S-01〜S-34）
+   ・このファイル単体で動作する（外部ライブラリなし）
+   ・データはすべて架空（実在のホテル名・人名は使わない）
+   ========================================================= */
+:root{
+  --brand:#C23B3A; --brand-d:#9E2E2D; --brand-s:#F7E6E5; --brand-t:#FCF4F3;
+  --ink:#333; --ink2:#5B5B5B; --mut:#8A8A8A; --line:#E7E2DE; --bg:#F6F4F1; --card:#fff;
+  --ok:#2E7D5B; --okb:#E5F3EC; --warn:#9A6A00; --warnb:#FBF1D9; --info:#2C5F8A; --infob:#E4EEF7; --pur:#6B4BA1; --purb:#EEE8F7;
+  --blue:#4E6E8E;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.6}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px}
+
+/* ---------- 全体レイアウト ---------- */
+.app{display:grid;grid-template-columns:272px 1fr;height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:18px 12px 40px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand-logo{display:block;width:96px;height:auto;flex:none}
+.brand small{font-size:11px;color:var(--mut);line-height:1.4}
+.side .grp{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.08em;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:13px}
+.side a .sid{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--mut);min-width:30px}
+.side a .dv{margin-left:auto;font-size:11px;opacity:.7}
+.side a:hover{background:var(--brand-t)}
+.side a.on{background:var(--brand);color:#fff}
+.side a.on .sid{color:#fff;opacity:.85}
+.main{overflow:auto;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:14px}
+.top h1{font-size:17px;margin:0}
+.top .sid{font-family:ui-monospace,Menlo,monospace;color:var(--brand);font-weight:700;font-size:13px}
+.top .sp{flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
+.bell{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.bell i{position:absolute;top:-3px;right:-3px;background:var(--brand);color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px}
+.content{padding:24px 28px 60px;flex:1}
+.note{background:#fff;border:1px dashed #D6CDC6;border-radius:10px;padding:8px 14px;font-size:12.5px;color:var(--ink2);margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note b{color:var(--brand-d)}
+
+/* ---------- 部品 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp1{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.ghost{background:transparent}
+.btn.dis{opacity:.45;cursor:not-allowed}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-red{background:var(--brand-s);color:var(--brand-d)}.t-ok{background:var(--okb);color:var(--ok)}.t-warn{background:var(--warnb);color:var(--warn)}.t-info{background:var(--infob);color:var(--info)}.t-pur{background:var(--purb);color:var(--pur)}.t-gray{background:#EFEBE7;color:var(--ink2)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:12px;color:var(--ink2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);background:#FAF8F6;white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:hover td{background:#FDFBFA}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.av.lg{width:64px;height:64px;font-size:24px}.av.sm{width:26px;height:26px;font-size:11px}
+.person{display:flex;align-items:center;gap:10px}
+.person b{display:block;font-size:13.5px;line-height:1.3}
+.person small{color:var(--mut);font-size:11.5px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--ink2)}
+.kpi .v{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.2}
+.kpi .d{font-size:11.5px}
+.up{color:var(--ok)}.down{color:var(--brand)}
+.bar{height:8px;border-radius:4px;background:#EFEBE7;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:700;color:var(--ink2)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff}
+.field textarea{min-height:76px;resize:vertical}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;user-select:none}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tabs span{padding:8px 14px;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;color:var(--ink2)}
+.tabs span.on{border-color:var(--brand);color:var(--brand);font-weight:700}
+.lvl{display:inline-flex;gap:4px}
+.lvl span{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;font-weight:700;cursor:pointer;background:#fff}
+.lvl span.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.lvl span.na{width:auto;padding:0 8px;font-size:11px;font-weight:400}
+.lvl span.na.on{background:#5B5B5B;border-color:#5B5B5B}
+.rank{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-family:var(--serif);font-weight:700;font-size:15px;border:1px solid var(--line);background:#fff}
+.rank.S{background:var(--brand);color:#fff;border-color:var(--brand)}.rank.A{background:var(--brand-s);color:var(--brand-d)}.rank.B{background:#F4F0EC}.rank.C{background:#FBF1D9;color:var(--warn)}.rank.D{background:#EFEBE7;color:var(--ink2)}
+.sk{display:inline-block;min-width:96px;text-align:center;font-size:11.5px;font-weight:700;border-radius:7px;padding:3px 8px}
+.sk0{background:#F4F0EC;color:var(--ink2)}.sk1{background:#F8EDEC;color:var(--brand-d)}.sk2{background:#F1D2D1;color:var(--brand-d)}.sk3{background:var(--brand);color:#fff}.skn{border:1px dashed #BDB5AE;color:var(--mut);background:#fff}
+.steps{display:flex;gap:0;margin-bottom:16px;flex-wrap:wrap}
+.steps div{flex:1;min-width:90px;text-align:center;font-size:11.5px;padding:8px 4px;background:#EFEBE7;color:var(--ink2);position:relative;margin-right:2px}
+.steps div:first-child{border-radius:9px 0 0 9px}.steps div:last-child{border-radius:0 9px 9px 0;margin-right:0}
+.steps div.done{background:var(--brand-s);color:var(--brand-d)}
+.steps div.cur{background:var(--brand);color:#fff;font-weight:700}
+.alert{border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.alert.warn{background:var(--warnb);color:#6B4A00}.alert.info{background:var(--infob);color:#1E4466}.alert.red{background:var(--brand-t);color:var(--brand-d);border:1px solid #EFCFCD}.alert.ok{background:var(--okb);color:#1E5A40}
+.muted{color:var(--mut)}.small{font-size:12px}
+hr.s{border:none;border-top:1px solid var(--line);margin:14px 0}
+
+/* ---------- スマホの枠 ---------- */
+.phones{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:375px;flex:none;border:10px solid #222;border-radius:42px;background:#fff;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.15)}
+.phone .notch{height:26px;background:#222;position:relative}
+.phone .notch::after{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:120px;height:20px;background:#222;border-radius:0 0 14px 14px}
+.ph-head{background:#fff;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.ph-head b{font-size:15px;flex:1}
+.ph-body{height:640px;overflow:auto;padding:14px 14px 20px;background:#FAF8F6}
+.ph-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff}
+.ph-nav span{text-align:center;font-size:10.5px;padding:8px 0 10px;color:var(--mut)}
+.ph-nav span i{display:block;font-style:normal;font-size:18px;line-height:1.2}
+.ph-nav span.on{color:var(--brand);font-weight:700}
+.ph-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.ph-card h4{margin:0 0 8px;font-size:14px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:var(--brand);color:#fff}
+.bigbtn.sub{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.todo{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:8px}
+.todo .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--brand-t);flex:none}
+.todo b{display:block;font-size:14px}
+.todo small{color:var(--mut)}
+.side-note{max-width:360px;font-size:13px;color:var(--ink2)}
+.side-note h4{margin:0 0 6px;color:var(--ink);font-size:14px}
+.side-note li{margin-bottom:4px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;cursor:pointer}
+.pick div.on{border-color:var(--brand);background:var(--brand-t)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big2 div{border:2px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;font-weight:700;cursor:pointer;background:#fff}
+.big2 div.on.good{border-color:var(--ok);background:var(--okb);color:var(--ok)}
+.big2 div.on.grow{border-color:var(--warn);background:var(--warnb);color:var(--warn)}
+.big2 div i{display:block;font-style:normal;font-size:26px}
+.feed{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed:last-child{border-bottom:none}
+.ruby rt{font-size:.6em;color:var(--mut)}
+
+/* ---------- グラフ ---------- */
+.hbar{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:8px}
+.stack{display:flex;height:20px;border-radius:6px;overflow:hidden;font-size:10.5px;color:#fff;font-weight:700}
+.stack div{display:grid;place-items:center}
+.donut{width:120px;height:120px;border-radius:50%;position:relative;flex:none}
+.donut::after{content:"";position:absolute;inset:22px;background:#fff;border-radius:50%}
+.donut b{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-family:var(--serif);font-size:20px}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cols{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:6px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--ink2)}
+.cols div i{width:100%;border-radius:4px 4px 0 0;background:var(--brand)}
+/* 2本並びの棒（入社・退職など）：.cols div の縦並び指定を打ち消す */
+.cols div.pair{flex-direction:row;align-items:flex-end;gap:2px;width:100%;height:100px}
+.cols div.pair i{flex:1;width:auto}
+/* スマホ枠の中のステップ表示は折り返さない */
+.phone .steps div{min-width:0}
+.heat td.c{text-align:center;font-size:11.5px;font-weight:700}
+.tree{font-size:13px}
+.tree .node{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.tree .kids{margin-left:28px;border-left:2px solid var(--brand-s);padding-left:16px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pcard:hover{border-color:var(--brand);box-shadow:0 4px 14px rgba(194,59,58,.12)}
+.fbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fbar select,.fbar input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}
+.rec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:13px}
+.rec.good{border-left:4px solid var(--ok)}.rec.grow{border-left:4px solid var(--warn)}.rec.hotel{border-left:4px solid var(--info)}
+.rec .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-bottom:3px}
+.erow{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.erow:last-child{border-bottom:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+
+@media (max-width:1100px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media (max-width:820px){.app{grid-template-columns:1fr}.side{display:none}.g2,.g3{grid-template-columns:1fr}.phone{width:100%;max-width:375px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <div class="top">
+      <span class="sid" id="topId">S-02</span>
+      <h1 id="topTitle">マイページ</h1>
+      <span id="topDev" class="tag t-gray"></span>
+      <span class="sp"></span>
+      <div class="who" id="topWho"></div>
+      <div class="bell" title="通知">🔔<i>3</i></div>
+    </div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   ダミーデータ（すべて架空）
+   ========================================================= */
+const AREAS=[{id:'AR1',name:'東京エリア'},{id:'AR2',name:'神奈川エリア'}];
+const HOTELS=[
+  {id:'H1',name:'ホテルA',area:'AR1',staff:22},{id:'H2',name:'ホテルB',area:'AR1',staff:18},{id:'H3',name:'ホテルC',area:'AR1',staff:15},
+  {id:'H4',name:'ホテルD',area:'AR2',staff:24},{id:'H5',name:'ホテルE',area:'AR2',staff:12}];
+const VALUES=['素直','誠実','謙虚','尊敬','前を向く'];
+const SKILLS=['ベッドメイク','水回り','アウト清掃','ステイ清掃','最終点検','パブリック清掃','大浴場','新人指導','ホテルとの調整'];
+const SKLV=['未経験','指導があればできる','一人でできる','教えられる'];
+// 従業員：主所属・兼務・ポジション・雇用形態・技能の段階（-1=未確認）など
+const EMP=[
+ {id:'E0101',name:'シュレスタ ビカス',pos:'メイド',emp:'パート・アルバイト',pay:'歩合',hotel:'H1',sub:['H2'],lang:'ネパール語／日本語 N3',joined:'2024-04-10',rank:'A',stage:3,likes:14,want:'チェッカー',sk:[2,2,2,2,1,0,-1,0,0]},
+ {id:'E0102',name:'タパ アニタ',pos:'メイド',emp:'パート・アルバイト',pay:'時給',hotel:'H1',sub:[],lang:'ネパール語／日本語 N4',joined:'2025-09-01',rank:'B',stage:2,likes:6,want:'メイド（ステイ）',sk:[2,1,2,1,0,0,0,0,0]},
+ {id:'E0103',name:'マウン ミン',pos:'チェッカー',emp:'契約社員',pay:'時給',hotel:'H1',sub:[],lang:'ミャンマー語／日本語 N2',joined:'2022-11-15',rank:'A',stage:4,likes:21,want:'現場責任者',sk:[3,3,3,2,2,1,0,2,1]},
+ {id:'E0104',name:'佐藤 結衣',pos:'統括責任者',emp:'正社員',pay:'月給',hotel:'H1',sub:[],lang:'日本語',joined:'2019-06-01',rank:'S',stage:5,likes:9,want:'マネージャー',sk:[3,3,3,3,3,2,2,3,3]},
+ {id:'E0105',name:'サントス マリア',pos:'メイド',emp:'パート・アルバイト',pay:'時給',hotel:'H2',sub:['H1'],lang:'タガログ語／英語／日本語 N4',joined:'2025-02-20',rank:'B',stage:1,likes:8,want:'パブリック',sk:[2,2,1,1,0,1,0,0,0]},
+ {id:'E0106',name:'グルン ラジュ',pos:'チーフ',emp:'正社員',pay:'月給',hotel:'H2',sub:[],lang:'ネパール語／日本語 N2',joined:'2021-08-01',rank:'A',stage:3,likes:17,want:'統括責任者',sk:[3,3,3,3,2,2,1,3,1]},
+ {id:'E0107',name:'田中 健',pos:'統括責任者',emp:'正社員',pay:'月給',hotel:'H2',sub:['H3'],lang:'日本語',joined:'2018-04-01',rank:'A',stage:5,likes:5,want:'エリアマネージャー',sk:[3,3,3,3,3,3,2,3,3]},
+ {id:'E0108',name:'プトリ リザ',pos:'メイド',emp:'パート・アルバイト',pay:'時給',hotel:'H3',sub:[],lang:'インドネシア語／日本語 N4',joined:'2026-10-05',rank:'－',stage:0,likes:3,want:'未入力',sk:[1,1,0,0,0,0,0,0,0],trial:true},
+ {id:'E0109',name:'ラマ スニタ',pos:'パブリック',emp:'パート・アルバイト',pay:'時給',hotel:'H3',sub:[],lang:'ネパール語／日本語 N3',joined:'2023-07-12',rank:'B',stage:2,likes:7,want:'大浴場',sk:[1,2,1,1,0,3,2,0,0]},
+ {id:'E0110',name:'ウィン テッ',pos:'メイド',emp:'パート・アルバイト',pay:'歩合',hotel:'H4',sub:[],lang:'ミャンマー語／日本語 N3',joined:'2024-01-08',rank:'C',stage:2,likes:2,want:'チェッカー',sk:[2,1,2,1,0,0,0,0,0]},
+ {id:'E0111',name:'鈴木 花子',pos:'副責任者',emp:'正社員',pay:'月給',hotel:'H4',sub:[],lang:'日本語／英語',joined:'2020-10-01',rank:'A',stage:4,likes:11,want:'統括責任者',sk:[3,3,3,3,3,2,1,3,2]},
+ {id:'E0112',name:'ライ プラカシュ',pos:'メイド',emp:'パート・アルバイト',pay:'時給',hotel:'H4',sub:['H5'],lang:'ネパール語／日本語 N4',joined:'2025-05-15',rank:'B',stage:1,likes:9,want:'チェッカー',sk:[2,2,2,1,1,0,0,0,0]},
+ {id:'E0113',name:'高木 誠',pos:'統括責任者',emp:'正社員',pay:'月給',hotel:'H5',sub:[],lang:'日本語',joined:'2017-09-01',rank:'B',stage:5,likes:4,want:'—',sk:[3,3,3,3,3,3,3,2,3]},
+ {id:'E0114',name:'クマール アミット',pos:'メイド',emp:'パート・アルバイト',pay:'歩合',hotel:'H5',sub:[],lang:'ヒンディー語／英語',joined:'2026-08-20',rank:'－',stage:0,likes:1,want:'未入力',sk:[1,0,1,0,0,0,0,0,0],trial:true},
+ {id:'E0115',name:'山本 翔',pos:'マネージャー',emp:'正社員',pay:'月給',hotel:'H1',sub:['H2','H3'],lang:'日本語',joined:'2016-04-01',rank:'A',stage:5,likes:3,want:'エリアマネージャー',sk:[3,3,3,3,3,3,3,3,3]},
+ {id:'E0116',name:'小林 恵',pos:'エリアマネージャー',emp:'正社員',pay:'月給',hotel:'H4',sub:['H5'],lang:'日本語／英語',joined:'2015-04-01',rank:'S',stage:5,likes:2,want:'—',sk:[3,3,3,3,3,3,3,3,3]},
+];
+const STAGES=['自己評価','一次評価','二次評価','調整','確定','開示済み'];
+const REC=[
+ {d:'12/02',to:'E0101',by:'マウン ミン',h:'H1',v:'誠実',t:'good',x:'ドアストッパーの破損に気づき、すぐ報告。交換まで引き継いでくれた。'},
+ {d:'12/02',to:'E0102',by:'マウン ミン',h:'H1',v:'水回り（仕上がり）',t:'grow',x:'洗面台の鏡に拭きあとが残った。次の支援：鏡の拭き方を一緒に練習する。'},
+ {d:'12/01',to:'E0101',by:'品質管理部 Q-01',h:'H2',v:'素直',t:'good',x:'応援先のホテルBで、前回指摘した枕の向きを全室で直していた。'},
+ {d:'11/29',to:'E0105',by:'グルン ラジュ',h:'H2',v:'尊敬',t:'good',x:'新人に、実演しながらベッドメイクの手順を教えていた。'},
+ {d:'11/28',to:'E0101',by:'ホテルAフロント',h:'H1',v:'ホテルからの声',t:'hotel',x:'「お部屋がいつもきれいです」とお客様アンケートで名指しの評価。'},
+ {d:'11/27',to:'E0110',by:'鈴木 花子',h:'H4',v:'時間内の引き渡し',t:'grow',x:'アウト清掃が3室遅れた。次の支援：作業の順番を一緒に見直す。'},
+ {d:'11/25',to:'E0109',by:'田中 健',h:'H3',v:'前を向く',t:'good',x:'先月の課題だった大浴場の排水口清掃を、自分で手順書にまとめて改善した。'},
+ {d:'11/22',to:'E0101',by:'マウン ミン',h:'H1',v:'謙虚',t:'good',x:'慣れている作業でも、ホテル独自の備品の置き方を確認してから始めた。'},
+];
+const COLORS=['#C23B3A','#4E6E8E','#2E7D5B','#9A6A00','#6B4BA1','#B05A2B','#2C5F8A','#7A7A7A'];
+
+/* ---------- 共通の小さな関数 ---------- */
+const $=s=>document.querySelector(s);
+const H=id=>HOTELS.find(h=>h.id===id);
+const E=id=>EMP.find(e=>e.id===id);
+const avc=n=>COLORS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const av=(n,cls='')=>`<span class="av ${cls}" style="background:${avc(n)}">${n[0]}</span>`;
+const person=(e,sub)=>`<div class="person">${av(e.name)}<div><b>${e.name}</b><small>${sub??(e.pos+'・'+H(e.hotel).name)}</small></div></div>`;
+const rank=r=>r==='－'?'<span class="tag t-gray">お試し</span>':`<span class="rank ${r}">${r}</span>`;
+const sk=l=>l<0?'<span class="sk skn">未確認</span>':`<span class="sk sk${l}">${SKLV[l]}</span>`;
+const stage=s=>s>=5?'<span class="tag t-ok">開示済み</span>':`<span class="tag ${s>=3?'t-info':'t-warn'}">${STAGES[s]}待ち</span>`;
+const hotels=e=>H(e.hotel).name+(e.sub.length?` <span class="tag t-pur">兼務 ${e.sub.map(x=>H(x).name).join('・')}</span>`:'');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)};
+const phone=(title,body,nav=0,back=false)=>`<div class="phone"><div class="notch"></div>
+  <div class="ph-head">${back?'<span>‹</span>':''}<b>${title}</b><span style="font-size:12px;color:var(--mut)">やさしい日本語 ▾</span></div>
+  <div class="ph-body">${body}</div>
+  <div class="ph-nav">${[['🏠','ホーム'],['✍️','記録'],['📈','わたし'],['🔔','通知']].map((x,i)=>`<span class="${i===nav?'on':''}"><i>${x[0]}</i>${x[1]}</span>`).join('')}</div></div>`;
+const memo=(t,items)=>`<div class="side-note card"><h4>${t}</h4><ul style="margin:0;padding-left:18px">${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+const evalSteps=cur=>`<div class="steps">${['設定','自己評価','一次評価','二次評価','調整','確定','開示','面談'].map((s,i)=>`<div class="${i<cur?'done':i===cur?'cur':''}">${s}</div>`).join('')}</div>`;
+
+/* =========================================================
+   画面の定義（id, 名前, 主な利用者, 端末, 段階, 描画関数）
+   ========================================================= */
+const S={};
+const MENU=[
+ ['全員・本人',['S-01','S-02','S-05','S-06','S-07','S-08','S-32']],
+ ['記録者・現場責任者',['S-03','S-04','S-15','S-09','S-10','S-13','S-14','S-16','S-34']],
+ ['マネージャー・エリア・経営',['S-11','S-12','S-17','S-18','S-19','S-20','S-21']],
+ ['人事（管理）',['S-22','S-23','S-24','S-25','S-26','S-27','S-28','S-29','S-30','S-31','S-33']],
+];
+function def(id,name,user,dev,ph,fn){S[id]={id,name,user,dev,ph,fn}}
+
+/* ---------- S-01 ログイン（MVPは利用者切り替え） ---------- */
+def('S-01','ログイン／利用者の切り替え','全員','📱💻','P1',()=>`
+<div class="grid g2">
+ <div class="card"><h3>利用者を切り替えて試す <span class="tag t-warn">MVP・ローカル専用</span></h3>
+  <p class="small muted" style="margin-top:-6px">本番ではこの画面は無効になり、下のログイン画面に置き換わります。</p>
+  <div class="grid g2">${[['E0101','本人（メイド）'],['E0103','記録者（チェッカー）'],['E0104','現場責任者'],['E0115','マネージャー'],['E0116','エリアマネージャー'],['HR','人事'],['CEO','経営者'],['QA','品質管理部']].map(([id,r])=>{const e=E(id)||{name:{HR:'人事 担当',CEO:'経営 役員',QA:'品質管理 Q-01'}[id]};return `<div class="pcard" style="cursor:pointer" onclick="toast('${r} として表示します（モック）')"><div class="person">${av(e.name)}<div><b>${e.name}</b><small>${r}</small></div></div></div>`}).join('')}</div>
+ </div>
+ <div class="phones" style="justify-content:center">${phone('ログイン',`
+  <div style="text-align:center;padding:24px 0 10px"><img src="assets/prime-change-logo.png" alt="PRIME CHANGE" onerror="this.onerror=null;this.src='assets/prime-change-logo.png'" style="display:block;width:136px;height:auto;margin:0 auto 16px"></div>
+  <div class="ph-card"><div class="field"><label>じゅうぎょういん ばんごう（従業員番号）</label><input value="E0101"></div>
+  <div class="field"><label>あんしょう ばんごう（PIN・4けた）</label><input type="password" value="1234" style="letter-spacing:.5em"></div>
+  <button class="bigbtn" onclick="go('S-02')">ログイン</button>
+  <p class="small muted" style="text-align:center">PINをわすれたら、せきにんしゃに きいてください</p></div>
+  <div class="ph-card" style="text-align:center"><span class="small muted">本社・管理職の方</span><br><button class="btn" style="margin-top:6px;width:100%">LINE WORKS／Google でログイン</button></div>
+  <div class="row" style="justify-content:center;gap:6px"><span class="chip on">やさしい日本語</span><span class="chip">English</span><span class="chip">ふりがな</span></div>`,0)}</div>
+</div>`);
+
+/* ---------- S-02 マイページ ---------- */
+let lang='ja';
+function setLang(l){lang=l;render()}
+def('S-02','マイページ','本人','📱','P1',()=>{const e=E('E0101');const en=lang==='en',fu=lang==='furi';
+ const T=(ja,enT,furi)=>en?enT:(fu?furi:ja);
+ return `<div class="phones">${phone(T('ホーム','Home','ホーム'),`
+  <div class="row" style="gap:6px;margin-bottom:10px">${[['ja','やさしい日本語'],['en','English'],['furi','ふりがな']].map(([k,l])=>`<span class="chip ${lang===k?'on':''}" onclick="setLang('${k}')">${l}</span>`).join('')}</div>
+  <div class="ph-card" style="display:flex;gap:12px;align-items:center">${av(e.name,'lg')}<div><b style="font-size:16px">${e.name}</b><div class="small muted">${e.pos}・${H(e.hotel).name}（${T('おうえん','support','おうえん')}：ホテルB）</div></div></div>
+  <h4 style="margin:6px 2px 8px">${T('今日やること','To do today','<ruby>今日<rt>きょう</rt></ruby>やること')}</h4>
+  <div class="todo" onclick="go('S-05')"><div class="ic">📝</div><div class="sp1"><b>${T('じぶんの ひょうかを かく','Write your self-review','<ruby>自分<rt>じぶん</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>書<rt>か</rt></ruby>く')}</b><small>${T('しめきり 2/7（あと 3日）','Due Feb 7 (3 days left)','しめきり 2/7（あと3<ruby>日<rt>にち</rt></ruby>）')}</small></div>›</div>
+  <div class="todo"><div class="ic">👏</div><div class="sp1"><b>${T('いいね が 2つ とどきました','You got 2 new Likes','いいねが2つ<ruby>届<rt>とど</rt></ruby>きました')}</b><small>マウン ミン、品質管理部</small></div><span class="tag t-red">NEW</span></div>
+  <div class="ph-card"><h4>${T('もらった いいね（こんきの ごうけい '+e.likes+'）','Likes this term: '+e.likes,'もらったいいね（<ruby>今期<rt>こんき</rt></ruby> '+e.likes+'）')}</h4>
+   ${VALUES.map((v,i)=>{const n=[4,5,2,1,2][i];return `<div class="hbar" style="grid-template-columns:70px 1fr 24px"><span>${v}</span><div class="bar"><i style="width:${n*18}%"></i></div><b>${n}</b></div>`}).join('')}
+   <div class="rec good" style="margin:8px 0 0"><div class="h">12/02・ホテルA・誠実</div>ドアストッパーの破損に気づき、すぐ報告。交換まで引き継いでくれた。</div></div>
+  <div class="ph-card"><h4>${T('チェッカーに なるまで','Path to Checker','チェッカーになるまで')}</h4>
+   <div class="bar" style="height:12px"><i style="width:60%"></i></div><div class="small muted" style="margin:4px 0 8px">5つのうち 3つ OK</div>
+   <div class="row" style="justify-content:space-between;font-size:13px"><span>最終点検</span>${sk(1)}</div><div class="small muted" style="text-align:right">ひつよう：一人でできる</div>
+   <div class="row" style="justify-content:space-between;font-size:13px;margin-top:6px"><span>新人指導</span>${sk(0)}</div><div class="small muted" style="text-align:right">ひつよう：指導があればできる</div></div>
+  <div class="ph-card"><h4>${T('まえの ひょうか（2026年 上期）','Last result (H1 2026)','<ruby>前<rt>まえ</rt></ruby>の<ruby>評価<rt>ひょうか</rt></ruby>')}</h4><div class="row">${rank('A')}<span class="small">${T('まえより 1つ あがりました','Up 1 rank from before','<ruby>前<rt>まえ</rt></ruby>より1つ<ruby>上<rt>あ</rt></ruby>がりました')} <span class="up">▲</span></span><span class="sp1"></span><button class="btn sm" onclick="go('S-06')">${T('みる','View','<ruby>見<rt>み</rt></ruby>る')}</button></div></div>
+ `,0)}${memo('この画面のポイント',['F-MY-01〜06','「今日やること」を一番上に表示','いいねは行動指針ごとに数える（理念の浸透）','上のチップで言語・ふりがなを切り替え（F-I18N-01/02）','希望ポジションに必要な技能との差を表示'])}</div>`});
+
+/* ---------- S-03 記録の入力 ---------- */
+let rec={step:0,to:'E0102',v:'',t:'good'};
+function recSet(k,v){rec[k]=v;if(k==='to')rec.step=1;if(k==='v')rec.step=2;render()}
+def('S-03','記録の入力','記録者・責任者','📱','P1',()=>{const cand=EMP.filter(e=>['H1','H2'].includes(e.hotel)&&e.id!=='E0103').slice(0,6);
+ const items=[...VALUES,'仕上がり','衛生・安全','時間内の引き渡し','異常時の報告'];
+ return `<div class="phones">${phone('きろくを かく',`
+  <div class="steps" style="margin-bottom:12px">${['だれ','なに','いいね？','ひとこと'].map((s,i)=>`<div class="${i<rec.step?'done':i===rec.step?'cur':''}">${s}</div>`).join('')}</div>
+  <div class="ph-card"><h4>① だれ？ <span class="small muted">ホテルA・きょう 12/03</span></h4>
+   <input placeholder="🔍 なまえで さがす" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px">
+   <div class="pick">${cand.map(e=>`<div class="${rec.to===e.id?'on':''}" onclick="recSet('to','${e.id}')">${av(e.name,'sm')}<br>${e.name.split(' ')[0]}</div>`).join('')}</div></div>
+  <div class="ph-card"><h4>② どの こうもく？</h4><div class="row" style="gap:6px">${items.map(v=>`<span class="chip ${rec.v===v?'on':''}" onclick="recSet('v','${v}')">${v}</span>`).join('')}</div></div>
+  <div class="ph-card"><h4>③ どちら？</h4><div class="big2"><div class="good ${rec.t==='good'?'on':''}" onclick="recSet('t','good')"><i>👏</i>いいね</div><div class="grow ${rec.t==='grow'?'on':''}" onclick="recSet('t','grow')"><i>🌱</i>のびしろ</div></div>
+   <p class="small muted" style="margin:8px 0 0">${rec.t==='good'?'いいね は すぐに ほんにんに とどきます':'のびしろ は ひょうかする人 だけが みます'}</p></div>
+  <div class="ph-card"><h4>④ ひとこと</h4>
+   <div class="row" style="gap:6px;margin-bottom:8px"><span class="chip">ていねいに できた</span><span class="chip">すぐ ほうこく した</span><span class="chip">あたらしい やりかたを ためした</span></div>
+   <textarea style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;min-height:70px">${rec.t==='good'?'鏡の拭き方を変えて、拭きあとがなくなった。':'洗面台の鏡に拭きあとが残った。'}</textarea>
+   ${rec.t==='grow'?'<input placeholder="つぎの しえん（れい：いっしょに れんしゅう）" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:6px">':''}
+   <p class="small" style="color:var(--warn);margin:6px 0 0">⚠ おきゃくさまの なまえ・へやばんごうは かかないでください。しゃしんは つけられません。</p></div>
+  <button class="bigbtn" onclick="toast('保存しました（42秒）');rec.step=0;rec.v=''">ほぞん する</button>`,1)}
+ ${memo('この画面のポイント',['F-REC-01〜07：対象者 → 項目 → いいね／伸びしろ → 一言','日付とホテルは自動入力。1件60秒以内が目標','定型文を選んで編集できる','注意書きで宿泊客の情報の記入を防ぐ'])}</div>`});
+
+/* ---------- S-04 自分が書いた記録 ---------- */
+def('S-04','自分が書いた記録の一覧','記録者','📱','P1',()=>`<div class="phones">${phone('じぶんが かいた きろく',`
+ <div class="row" style="gap:6px;margin-bottom:10px"><span class="chip on">ぜんぶ 24</span><span class="chip">いいね 18</span><span class="chip">のびしろ 6</span></div>
+ ${REC.filter(r=>r.by==='マウン ミン').concat(REC.slice(3,5)).map((r,i)=>`<div class="rec ${r.t}"><div class="h">${r.d}・${H(r.h).name}・${r.v} ${i===0?'<span class="tag t-info">24時間以内：なおせます</span>':''}</div><div class="person" style="margin-bottom:4px">${av(E(r.to).name,'sm')}<b style="display:inline">${E(r.to).name}</b></div>${r.x}</div>`).join('')}
+ <div class="ph-card" style="text-align:center"><b>こんげつ 24けん</b><div class="small muted">ホテルAの きろくしゃ 平均 15けん</div></div>`,1)}
+ ${memo('この画面のポイント',['F-REC-08：24時間以内は修正・取り消しができる','それ以降は人事だけが訂正し、履歴が残る','F-REC-09：記録者ごとの件数'])}</div>`);
+
+/* ---------- S-05 自己評価 ---------- */
+let selfv={0:3,1:4,2:3,3:null,4:3};
+def('S-05','自己評価の入力','本人','📱','P1',()=>`<div class="phones">${phone('じぶんの ひょうか',`
+ <div class="alert info">2026年 下期（8月〜1月）・しめきり 2/7</div>
+ <div class="small muted" style="margin-bottom:8px">1 まだ たりない ／ 2 あと すこし ／ 3 できている ／ 4 おてほん</div>
+ ${VALUES.map((v,i)=>`<div class="ph-card"><h4>${v}</h4><div class="small muted" style="margin-bottom:8px">${['ちゅういされた ことを すぐ なおす','ミスを しょうじきに ほうこくする','わからない ことを そうだんする','なかまの はなしを よく きく','まえの かだいを なおす ために ためす'][i]}</div>
+  <div class="lvl">${[1,2,3,4].map(n=>`<span class="${selfv[i]===n?'on':''}" onclick="selfv[${i}]=${n};render()">${n}</span>`).join('')}<span class="na ${selfv[i]===null?'on':''}" onclick="selfv[${i}]=null;render()">わからない</span></div>
+  ${i===1?'<textarea style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px" placeholder="ひとこと（にんい）">はそんに きづいて すぐ ほうこくしました。</textarea>':''}</div>`).join('')}
+ <div class="ph-card"><h4>しごとの こうもく（メイド）</h4>${['仕上がり','衛生・安全の手順','備品の管理','時間内の引き渡し','異常時の報告'].map((v,i)=>`<div class="row" style="justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">${v}</span><div class="lvl">${[1,2,3,4].map(n=>`<span class="${n===[3,3,2,3,4][i]?'on':''}" style="width:26px;height:26px">${n}</span>`).join('')}</div></div>`).join('')}</div>
+ <div class="big2"><button class="bigbtn sub" onclick="toast('下書きを保存しました')">したがき</button><button class="bigbtn" onclick="toast('提出しました')">ていしゅつ</button></div>`,2,true)}
+ ${memo('この画面のポイント',['F-EVL-03：段階と一言。下書き保存ができる','行動指針5項目＋役割別の項目','「わからない」は未観察と同じ扱い（最低点にしない）'])}</div>`);
+
+/* ---------- S-06 評価結果と訂正依頼 ---------- */
+def('S-06','評価結果（開示後）と訂正依頼','本人','📱','P1',()=>`<div class="phones">${phone('ひょうかの けっか',`
+ <div class="ph-card" style="text-align:center"><div class="small muted">2026年 上期（2月〜7月）</div><div class="rank A" style="width:64px;height:64px;font-size:32px;margin:8px auto">A</div><div class="up small">▲ まえより 1つ あがりました</div></div>
+ <div class="ph-card"><h4>こうもくごとの けっか</h4>${VALUES.map((v,i)=>`<div class="hbar" style="grid-template-columns:70px 1fr 64px"><span>${v}</span><div class="bar"><i style="width:${[3,4,3,3,3][i]*25}%"></i></div><span class="small">${['できている','おてほん','できている','できている','できている'][i]}</span></div>`).join('')}</div>
+ <div class="ph-card"><h4>せきにんしゃ からの コメント</h4><p style="margin:0;font-size:13.5px">ミスや はそんを すぐに ほうこくして くれるので、ホテルからの しんらいが たかいです。つぎは さいしゅう てんけん に ちょうせん しましょう。</p></div>
+ <div class="ph-card"><h4>りゆうに なった きろく（3）</h4><div class="rec good" style="margin:0 0 6px"><div class="h">6/12・誠実</div>リネン庫の鍵の不具合を報告し、修理まで見届けた。</div><div class="rec hotel" style="margin:0"><div class="h">5/30・ホテルからの声</div>「いつも丁寧」とフロントから。</div></div>
+ <div class="ph-card"><h4>つぎの もくひょう</h4>✅ さいしゅう てんけん を「ひとりで できる」に</div>
+ <div class="ph-card" style="border-color:#EFCFCD"><h4>なっとく できない ときは</h4><p class="small" style="margin:0 0 8px">7/30 まで（のこり 9日）なおして ほしいと たのめます。たのんでも ふりに なりません。</p><button class="bigbtn sub">ていせいを いらいする</button></div>`,2,true)}
+ ${memo('この画面のポイント',['F-EVL-11：総合ランク・項目ごとの段階・本人向けコメント・根拠の記録・次の目標','開示前の評価や管理者用メモは見えない（AC-03）','F-EVL-12：開示から14日以内に訂正を依頼できる'])}</div>`);
+
+/* ---------- S-07 技能の一覧と申請 ---------- */
+def('S-07','技能の一覧と申請','本人','📱','P1',()=>{const e=E('E0101');return `<div class="phones">${phone('わたしの スキル',`
+ <div class="row" style="gap:6px;margin-bottom:10px"><span class="chip on">ぜんしゃ きょうつう</span><span class="chip">ホテルA どくじ</span></div>
+ ${SKILLS.map((s,i)=>`<div class="ph-card" style="padding:10px 12px;margin-bottom:8px"><div class="row"><b style="font-size:14px" class="sp1">${s}</b>${sk(e.sk[i])}</div>${e.sk[i]>=1?`<div class="small muted">かくにん：マウン ミン・11/20・ホテルA</div>`:''}${i===4?'<div class="row" style="margin-top:6px"><span class="tag t-warn">しんせい中：一人でできる</span></div>':''}${i===5?'<button class="btn sm" style="margin-top:6px" onclick="toast(\'申請しました\')">できるように なった！（しんせい）</button>':''}</div>`).join('')}
+ <div class="ph-card"><h4>ホテルA どくじ</h4><div class="row"><span class="sp1">かぎの ルール</span>${sk(2)}</div><div class="row" style="margin-top:6px"><span class="sp1">インジケーター</span>${sk(-1)}</div></div>`,2,true)}
+ ${memo('この画面のポイント',['F-SKL-02/03：5つの段階と、本人からの申請','段階を確定できるのは確認者だけ（申請は「申請中」と表示）','全社共通／ホテル独自の切り替え'])}</div>`});
+
+/* ---------- S-08 本人の希望 ---------- */
+def('S-08','本人の希望の入力','本人','📱','P1',()=>`<div class="phones">${phone('わたしの きぼう',`
+ <div class="ph-card"><h4>やってみたい しごと</h4><div class="row" style="gap:6px">${['メイド','チェッカー','チーフ','パブリック','大浴場','新人の先生','ホテルの立ち上げ','責任者'].map((x,i)=>`<span class="chip ${[1,5].includes(i)?'on':''}">${x}</span>`).join('')}</div></div>
+ <div class="ph-card"><h4>はたらける ホテル</h4><div class="row" style="gap:6px">${HOTELS.map((h,i)=>`<span class="chip ${i<2?'on':''}">${h.name}</span>`).join('')}</div></div>
+ <div class="ph-card"><h4>はなせる ことば</h4><div class="row" style="gap:6px"><span class="chip on">ネパール語</span><span class="chip on">日本語（N3）</span><span class="chip">英語</span><span class="chip">＋ ついか</span></div></div>
+ <div class="ph-card"><h4>じゆうに かく</h4><textarea style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;min-height:80px">ネパール語で新人さんに教える手伝いをしたいです。</textarea></div>
+ <button class="bigbtn" onclick="toast('保存しました')">ほぞん する</button><p class="small muted" style="text-align:center">さいご の こうしん：2026/10/02</p>`,2,true)}
+ ${memo('この画面のポイント',['F-EMP-06：やってみたい役割・勤務できるホテル・自由記述','F-EMP-08：使える言語と日本語のレベル','人材検索（S-17）や昇格候補の根拠に使われる'])}</div>`);
+
+/* ---------- S-09 担当スタッフの一覧 ---------- */
+def('S-09','担当スタッフの一覧','現場責任者','📱💻','P1',()=>{const list=EMP.filter(e=>e.hotel==='H1'||e.sub.includes('H1'));return `
+<div class="grid g4" style="margin-bottom:14px">
+ <div class="kpi"><div class="l">担当スタッフ（主所属）</div><div class="v">22<small style="font-size:14px">人</small></div><div class="d muted">兼務・応援 ＋3人</div></div>
+ <div class="kpi"><div class="l">一次評価 未着手</div><div class="v" style="color:var(--brand)">7</div><div class="d down">締切 2/14 まで 10日</div></div>
+ <div class="kpi"><div class="l">根拠が少ない（記録3件未満）</div><div class="v" style="color:var(--warn)">3</div><div class="d muted">記録をお願いします</div></div>
+ <div class="kpi"><div class="l">今月の記録</div><div class="v">64</div><div class="d up">▲ 12（先月比）</div></div>
+</div>
+<div class="card"><div class="row" style="margin-bottom:10px"><h3 style="margin:0" class="sp1">ホテルA のスタッフ</h3><span class="chip on">すべて</span><span class="chip">評価待ち</span><span class="chip">根拠が少ない</span><span class="chip">お試し評価</span></div>
+<table class="tbl"><tr><th>スタッフ</th><th>所属</th><th>雇用形態</th><th>今期の記録</th><th>評価の状況</th><th>前期</th><th></th></tr>
+${list.map(e=>`<tr><td>${person(e,e.pos)}</td><td>${hotels(e)}</td><td>${e.emp}</td><td>${e.likes+2} 件 ${e.likes<4?'<span class="tag t-warn">根拠が少ない</span>':''}</td><td>${e.trial?'<span class="tag t-gray">お試し評価</span>':stage(e.stage)}</td><td>${rank(e.rank)}</td><td><button class="btn sm" onclick="go('S-10')">評価する</button></td></tr>`).join('')}</table></div>`});
+
+/* ---------- S-10 一次評価 ---------- */
+let evv={0:3,1:4,2:3,3:3,4:null};
+def('S-10','一次評価の入力','現場責任者','💻','P1',()=>{const e=E('E0101');const recs=REC.filter(r=>r.to==='E0101');return `
+${evalSteps(2)}
+<div class="card" style="margin-bottom:14px"><div class="row">${av(e.name,'lg')}<div class="sp1"><b style="font-size:18px">${e.name}</b><div class="small muted">${e.id}・${e.pos}・${e.emp}・入社 ${e.joined}</div><div style="margin-top:4px">${hotels(e)}</div></div><div style="text-align:right"><div class="small muted">2026年 下期</div><div>前期 ${rank('A')}</div></div></div></div>
+<div class="split">
+ <div class="card"><h3>今期の記録 <span class="tag t-gray">${recs.length+9}件・ホテルA／ホテルB</span></h3>
+  <div class="row" style="gap:6px;margin-bottom:10px"><span class="chip on">すべて</span><span class="chip">いいね</span><span class="chip">伸びしろ</span><span class="chip">ホテルB（応援）</span></div>
+  ${recs.map(r=>`<div class="rec ${r.t}"><div class="h">${r.d}・${H(r.h).name}・${r.v}・${r.by}</div>${r.x}<div style="margin-top:4px"><button class="btn sm" onclick="toast('根拠としてつなぎました')">＋ 根拠につなぐ</button></div></div>`).join('')}
+  <div class="alert info small" style="margin-top:10px">本人の自己評価：素直 3／誠実 4／謙虚 3／尊敬 －／前を向く 3</div>
+ </div>
+ <div class="card"><h3>評価の入力</h3>
+  <table class="tbl"><tr><th>① 人間力（60%）</th><th>段階</th><th>根拠</th></tr>
+  ${VALUES.map((v,i)=>`<tr><td><b>${v}</b></td><td><div class="lvl">${[1,2,3,4].map(n=>`<span class="${evv[i]===n?'on':''}" onclick="evv[${i}]=${n};render()">${n}</span>`).join('')}<span class="na ${evv[i]===null?'on':''}" onclick="evv[${i}]=null;render()">未観察</span></div></td><td>${evv[i]===4||evv[i]===1?(i===1?'<span class="tag t-ok">記録 2件</span>':'<span class="tag t-red">根拠が必要</span>'):'<span class="muted small">任意</span>'}</td></tr>`).join('')}
+  <tr><th colspan="3">② 職務行動（40%）</th></tr>
+  ${['仕上がり','衛生・安全の手順','備品の管理','時間内の引き渡し','異常時の報告'].map((v,i)=>`<tr><td>${v}</td><td><div class="lvl">${[1,2,3,4].map(n=>`<span class="${n===[3,3,3,3,4][i]?'on':''}">${n}</span>`).join('')}</div></td><td>${i===4?'<span class="tag t-ok">記録 1件</span>':'<span class="muted small">任意</span>'}</td></tr>`).join('')}</table>
+  <hr class="s"><div class="row"><span>計算された点数 <b style="font-size:18px">3.24</b> <span class="small muted">（目安：A＝3.0〜3.5）</span></span><span class="sp1"></span>総合ランク ${['S','A','B','C','D'].map(r=>`<span class="rank ${r==='A'?'S':''}" style="cursor:pointer">${r}</span>`).join(' ')}</div>
+  <div class="grid g2" style="margin-top:12px"><div class="field"><label>本人向けコメント（開示されます）</label><textarea>ミスや破損をすぐに報告してくれるので、ホテルからの信頼が高いです。次は最終点検に挑戦しましょう。</textarea></div>
+  <div class="field"><label>管理者用メモ（本人には見えません）</label><textarea style="background:#FAF7FD">チェッカー候補。最終点検の実地確認を12月中に。</textarea></div></div>
+  <div class="field"><label>次の期の育成ポイント</label><input value="最終点検を「一人でできる」に"></div>
+  ${evv[0]===4||evv[2]===4||evv[3]===4||evv[4]===4?'<div class="alert red">段階4（お手本）には根拠が必要です。記録をつなぐか理由を書いてください。</div>':''}
+  <div class="row"><span class="sp1"></span><button class="btn" onclick="toast('下書きを保存しました')">下書き保存</button><button class="btn" onclick="go('S-13')">本人の見え方をプレビュー</button><button class="btn pri" onclick="toast('二次評価者に提出しました')">提出する</button></div>
+ </div>
+</div>`});
+
+/* ---------- S-11 二次評価 ---------- */
+def('S-11','二次評価・承認','マネージャー','💻','P1',()=>`${evalSteps(3)}
+<div class="grid g3" style="margin-bottom:14px">${HOTELS.slice(0,3).map((h,i)=>`<div class="kpi"><div class="l">${h.name}（一次評価：${['佐藤 結衣','田中 健','田中 健'][i]}）</div><div class="v">${[14,9,6][i]}<small style="font-size:14px"> / ${[20,16,13][i]}</small></div><div class="bar"><i style="width:${[70,56,46][i]}%"></i></div></div>`).join('')}</div>
+<div class="card"><h3>承認待ち（16件）</h3><table class="tbl"><tr><th>対象者</th><th>一次評価者</th><th>自己</th><th>一次</th><th>根拠</th><th>前期</th><th></th></tr>
+${EMP.filter(e=>!e.trial&&['H1','H2','H3'].includes(e.hotel)&&e.pos!=='マネージャー').map((e,i)=>`<tr><td>${person(e)}</td><td>${['H1'].includes(e.hotel)?'佐藤 結衣':'田中 健'}</td><td>${['B','A','A','B','A'][i%5]}</td><td>${rank(e.rank)}</td><td>${i===3?'<span class="tag t-warn">記録2件・根拠が少ない</span>':`<span class="tag t-ok">記録 ${e.likes}件</span>`}</td><td>${rank(['B','A','B','A','C'][i%5])}</td><td class="row" style="flex-wrap:nowrap"><button class="btn sm" onclick="toast('承認しました')">承認</button><button class="btn sm" onclick="toast('差し戻し：理由を入力してください')">差し戻し</button></td></tr>`).join('')}</table>
+<div class="alert warn" style="margin-top:12px">差し戻すときは理由が必須です。理由は一次評価者に届き、承認の履歴に残ります。</div></div>`);
+
+/* ---------- S-12 調整 ---------- */
+def('S-12','調整（キャリブレーション）','エリアマネージャー','💻','P1',()=>{const dist=[['ホテルA（佐藤）',[2,6,9,2,1]],['ホテルB（田中）',[0,10,5,1,0]],['ホテルC（田中）',[1,3,7,2,0]],['ホテルD（鈴木）',[1,5,12,4,1]],['ホテルE（高木）',[0,2,7,2,1]]];const col=['#C23B3A','#E08A8A','#B5ADA6','#E0B04F','#8A8A8A'];return `
+${evalSteps(4)}
+<div class="grid g2">
+ <div class="card"><h3>ホテル別・評価者別のランク分布</h3>
+  ${dist.map(([n,d])=>{const t=d.reduce((a,b)=>a+b);return `<div class="hbar" style="grid-template-columns:130px 1fr 30px"><span>${n}</span><div class="stack">${d.map((x,i)=>x?`<div style="width:${x/t*100}%;background:${col[i]}">${'SABCD'[i]}${x}</div>`:'').join('')}</div><span class="small">${t}</span></div>`}).join('')}
+  <div class="row small" style="gap:12px;margin-top:8px">${'SABCD'.split('').map((r,i)=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col[i]}"></i> ${r}</span>`).join('')}<span class="muted">参考の目安：B が中心</span></div>
+  <div class="alert warn" style="margin-top:12px">ホテルB は A の割合が 63%（エリア平均 28%）。評価者と根拠を確認してください。</div>
+ </div>
+ <div class="card"><h3>調整する人</h3><table class="tbl"><tr><th>対象者</th><th>一次・二次</th><th>調整後</th><th>理由（必須）</th></tr>
+ ${[EMP[4],EMP[5],EMP[6]].map((e,i)=>`<tr><td>${person(e)}</td><td>${rank('A')}</td><td><select style="border:1px solid var(--line);border-radius:7px;padding:4px"><option>${i===0?'B':'A'}</option><option>S</option><option>A</option><option>B</option></select></td><td><input style="border:1px solid var(--line);border-radius:7px;padding:5px;width:100%" placeholder="理由" value="${i===0?'根拠の記録が段階4に足りない':''}"></td></tr>`).join('')}</table>
+ <p class="small muted">調整前のランクは残り、本人には調整後のランクだけが表示されます。</p>
+ <div class="row"><span class="sp1"></span><button class="btn">一次評価に差し戻す</button><button class="btn pri" onclick="toast('調整を保存しました')">調整を保存</button></div></div>
+</div>`});
+
+/* ---------- S-13 開示前プレビュー ---------- */
+def('S-13','開示前のプレビュー','評価者','📱💻','P1',()=>`<div class="alert info">本人のスマホにはこのように表示されます。<b>管理者用メモ・評価の途中経過・調整の理由は表示されません。</b></div>
+<div class="phones">${phone('プレビュー（シュレスタ ビカス）',`
+ <div class="ph-card" style="text-align:center"><div class="small muted">2026年 下期</div><div class="rank A" style="width:64px;height:64px;font-size:32px;margin:8px auto">A</div></div>
+ <div class="ph-card"><h4>コメント</h4>ミスや破損をすぐに報告してくれるので、ホテルからの信頼が高いです。次は最終点検に挑戦しましょう。</div>
+ <div class="ph-card"><h4>理由になった記録</h4><div class="rec good" style="margin:0 0 6px"><div class="h">12/02・誠実</div>ドアストッパーの破損に気づき、すぐ報告。</div><div class="rec good" style="margin:0"><div class="h">12/01・素直</div>応援先で、前回指摘した枕の向きを全室で直した。</div></div>
+ <div class="ph-card"><h4>次の目標</h4>最終点検を「一人でできる」に</div>`,2)}
+ <div class="card" style="max-width:420px"><h3>開示する記録を選ぶ</h3>
+  ${REC.filter(r=>r.to==='E0101').map(r=>`<label class="row" style="margin-bottom:8px;font-size:13px"><input type="checkbox" ${r.t!=='grow'?'checked':''}> <span class="tag ${r.t==='good'?'t-ok':r.t==='hotel'?'t-info':'t-warn'}">${r.t==='good'?'いいね':r.t==='hotel'?'ホテルの声':'伸びしろ'}</span> ${r.v}</label>`).join('')}
+  <p class="small muted">いいねはすべて開示されます。伸びしろは選んだものだけ。</p>
+  <div class="row"><span class="sp1"></span><button class="btn pri" onclick="toast('確認済みにしました')">確認しました</button></div></div></div>`);
+
+/* ---------- S-14 面談の記録 ---------- */
+def('S-14','面談の記録','現場責任者','📱💻','P1',()=>`${evalSteps(7)}<div class="grid g2">
+ <div class="card"><h3>面談の記録 <span class="tag t-gray">2026年 上期</span></h3>
+  <div class="row" style="margin-bottom:12px">${person(E('E0101'))}<span class="sp1"></span>${rank('A')}</div>
+  <div class="grid g2"><div class="field"><label>日付</label><input type="date" value="2026-08-28"></div><div class="field"><label>出席者</label><input value="佐藤 結衣、シュレスタ ビカス"></div></div>
+  <div class="field"><label>話した内容</label><textarea>評価の理由を記録とともに説明。誠実さが特に評価されたことを共有。最終点検への挑戦を本人も希望。</textarea></div>
+  <div class="field"><label>本人のコメント（本人に表示）</label><textarea>チェッカーになりたいので、最終点検を練習したいです。</textarea></div>
+  <div class="field"><label>次の期の目標・宿題（本人に表示）</label><input value="最終点検を「一人でできる」に／新人1人の指導を手伝う"></div>
+  <div class="row"><span class="sp1"></span><button class="btn pri" onclick="toast('保存しました')">保存</button></div></div>
+ <div class="card"><h3>これまでの面談</h3>${[['2026-02-27','2025年 下期','B'],['2025-08-29','2025年 上期','B']].map(m=>`<div class="erow" style="grid-template-columns:110px 1fr auto"><span class="small">${m[0]}</span><span>${m[1]}の面談</span>${rank(m[2])}</div>`).join('')}
+ <div class="alert info" style="margin-top:12px">定期的な1on1は第2段階（P2）で追加予定です。</div></div></div>`);
+
+/* ---------- S-15 技能の確認・認定 ---------- */
+def('S-15','技能の確認・認定','記録者・責任者','📱','P1',()=>`<div class="phones">${phone('スキルの かくにん',`
+ <div class="ph-card"><h4>しんせい が 2けん あります</h4>
+  ${[['E0101','最終点検','一人でできる'],['E0105','パブリック清掃','一人でできる']].map(([id,s,l])=>`<div class="todo"><div class="ic">🧹</div><div class="sp1"><b>${E(id).name}</b><small>${s} → ${l}</small></div>›</div>`).join('')}</div>
+ <div class="ph-card"><h4>かくにん する</h4>${person(E('E0101'))}
+  <div class="field" style="margin-top:10px"><label>スキル</label><select><option>最終点検</option></select></div>
+  <div class="field"><label>だんかい</label><div class="pick" style="grid-template-columns:1fr 1fr">${SKLV.map((l,i)=>`<div class="${i===2?'on':''}">${l}</div>`).join('')}</div></div>
+  <div class="field"><label>こんきょ（ひとこと）</label><input value="12室を一人で点検し、見落としなし"></div>
+  <div class="small muted">かくにんしゃ：マウン ミン（チェッカー）・ホテルA・12/03</div>
+  <p class="small" style="color:var(--warn)">「教えられる」は 教育担当・責任者 だけが にんてい できます</p>
+  <button class="bigbtn" onclick="toast('認定しました。人材検索に反映されます')">にんてい する</button></div>`,1)}
+ ${memo('この画面のポイント',['F-SKL-04：実地で確認したときだけ段階を確定','確認者・確認日・ホテル・根拠を残す','認定すると差の計算・人材検索・ダッシュボードに反映（業務フロー C）'])}</div>`);
+
+/* ---------- S-16 育成計画 ---------- */
+def('S-16','育成計画','現場責任者・本人','📱💻','P1',()=>{const e=E('E0101');const need=[3,3,2,2,2,0,0,1,0];return `<div class="grid g2">
+ <div class="card"><h3>${e.name} → 希望：チェッカー</h3>
+  <table class="tbl"><tr><th>技能</th><th>今</th><th>必要</th><th></th></tr>
+  ${SKILLS.map((s,i)=>need[i]?`<tr><td>${s}</td><td>${sk(e.sk[i])}</td><td>${sk(need[i])}</td><td>${e.sk[i]>=need[i]?'<span class="tag t-ok">OK</span>':'<span class="tag t-red">あと少し</span>'}</td></tr>`:'').join('')}</table></div>
+ <div class="card"><h3>育成計画</h3>
+  ${[['最終点検','先輩チェッカーと一緒に10室点検','マウン ミン','12/20','12/27','進行中'],['新人指導','新人1人のベッドメイク指導を補助','佐藤 結衣','1/31','2/07','未着手'],['水回り','「教えられる」に向けて手順を説明する練習','マウン ミン','2/28','3/07','未着手']].map(p=>`<div class="rec" style="border-left:4px solid var(--brand)"><div class="row"><b class="sp1">${p[0]}</b><span class="tag ${p[5]==='進行中'?'t-info':'t-gray'}">${p[5]}</span></div><div class="small">${p[1]}</div><div class="small muted">支援：${p[2]}・期限 ${p[3]}・再確認 ${p[4]}</div></div>`).join('')}
+  <button class="btn" style="margin-top:6px">＋ 計画を追加</button>
+  <div class="alert info" style="margin-top:12px">キャリアの道筋（複数段階の役割）は第2段階（P2）で追加予定です。</div></div></div>`});
+
+/* ---------- S-17 従業員一覧・検索 ---------- */
+let q={skill:'',lv:2,want:''};
+def('S-17','従業員一覧・検索','責任者以上・人事','💻','P1',()=>{const si=SKILLS.indexOf(q.skill);let list=EMP.filter(e=>(si<0||e.sk[si]>=q.lv)&&(!q.want||e.want.includes(q.want)));return `
+<div class="fbar"><b>絞り込み</b>
+ <select onchange="q.skill=this.value;render()"><option value="">技能（すべて）</option>${SKILLS.map(s=>`<option ${q.skill===s?'selected':''}>${s}</option>`).join('')}</select>
+ <select onchange="q.lv=+this.value;render()">${SKLV.map((l,i)=>`<option value="${i}" ${q.lv===i?'selected':''}>${l} 以上</option>`).join('')}</select>
+ <select onchange="q.want=this.value;render()"><option value="">希望する役割（すべて）</option>${['チェッカー','統括責任者','マネージャー'].map(w=>`<option ${q.want===w?'selected':''}>${w}</option>`).join('')}</select>
+ <select><option>所属（すべて）</option>${HOTELS.map(h=>`<option>${h.name}</option>`).join('')}</select>
+ <select><option>使える言語（すべて）</option><option>ネパール語</option><option>英語</option></select>
+ <span class="sp1"></span><span class="small muted">${list.length}人（兼務者は1人として数える）</span></div>
+<div class="grid g4">${list.map(e=>`<div class="pcard" onclick="go('S-18')" style="cursor:pointer"><div class="row">${av(e.name)}<div class="sp1"><b style="font-size:14px">${e.name}</b><div class="small muted">${e.pos}・${e.emp}</div></div>${rank(e.rank)}</div>
+ <div class="small">${hotels(e)}</div>
+ <div class="row" style="gap:4px">${SKILLS.map((s,i)=>e.sk[i]>=2?`<span class="tag ${e.sk[i]===3?'t-red':'t-gray'}">${s}</span>`:'').join('').slice(0,400)}</div>
+ ${si>=0?`<div class="small" style="color:var(--ok)">✓ ${q.skill}：${SKLV[e.sk[si]]}（確認 11/20・マウン ミン）</div>`:''}
+ <div class="small muted">希望：${e.want}</div></div>`).join('')||'<p class="muted">条件に合う人がいません</p>'}</div>`});
+
+/* ---------- S-18 個人ページ ---------- */
+let ptab=0;
+def('S-18','個人ページ','責任者以上・人事','💻','P1',()=>{const e=E('E0103');return `
+<div class="card" style="margin-bottom:14px"><div class="row">${av(e.name,'lg')}<div class="sp1"><b style="font-size:20px">${e.name}</b><div class="small muted">${e.id}（旧番号 4127）・${e.pos}・${e.emp}・${e.pay}</div><div style="margin-top:4px">${hotels(e)}・入社 ${e.joined}（4年1か月）</div></div>
+<div class="grid g3" style="gap:8px"><div class="kpi" style="padding:8px 12px"><div class="l">前期</div>${rank(e.rank)}</div><div class="kpi" style="padding:8px 12px"><div class="l">今期のいいね</div><b>${e.likes}</b></div><div class="kpi" style="padding:8px 12px"><div class="l">希望</div><b style="font-size:12px">${e.want}</b></div></div></div></div>
+<div class="tabs">${['所属の履歴','技能','評価の履歴','記録','研修','本人の希望'].map((t,i)=>`<span class="${ptab===i?'on':''}" onclick="ptab=${i};render()">${t}</span>`).join('')}</div>
+<div class="card">${[
+ `<table class="tbl"><tr><th>期間</th><th>ホテル</th><th>種類</th><th>ポジション</th><th>雇用形態</th></tr><tr><td>2025-04-01〜</td><td>ホテルA</td><td><span class="tag t-red">主所属</span></td><td>チェッカー</td><td>契約社員</td></tr><tr><td>2024-06-01〜2025-03-31</td><td>ホテルA</td><td><span class="tag t-red">主所属</span></td><td>メイド</td><td>パート・アルバイト</td></tr><tr><td>2024-10-01〜2024-12-31</td><td>ホテルB</td><td><span class="tag t-pur">応援</span></td><td>メイド</td><td>パート・アルバイト</td></tr><tr><td>2022-11-15〜2024-05-31</td><td>ホテルC</td><td><span class="tag t-red">主所属</span></td><td>メイド</td><td>パート・アルバイト</td></tr></table><p class="small muted">異動時の引き継ぎコメント（2024-06-01・田中 健）：丁寧で新人への説明が上手。チェッカー候補。</p>`,
+ `<table class="tbl"><tr><th>技能</th><th>段階</th><th>確認者</th><th>確認日</th><th>ホテル</th><th>根拠</th></tr>${SKILLS.map((s,i)=>`<tr><td>${s}</td><td>${sk(e.sk[i])}</td><td>${e.sk[i]>0?'佐藤 結衣':'—'}</td><td>${e.sk[i]>0?'2026-0'+(i%9+1)+'-15':'—'}</td><td>${e.sk[i]>0?'ホテルA':'—'}</td><td class="small">${e.sk[i]>0?'実地で確認':'—'}</td></tr>`).join('')}</table>`,
+ `<div class="cols" style="height:120px;max-width:420px">${[['24上','B',2],['24下','B',2],['25上','A',3],['25下','A',3],['26上','A',3]].map(x=>`<div><i style="height:${x[2]*30}px"></i>${x[1]}<br>${x[0]}</div>`).join('')}</div><table class="tbl" style="margin-top:12px"><tr><th>期</th><th>確定</th><th>一次</th><th>調整</th><th>制度の版</th><th>訂正</th></tr><tr><td>2026年 上期</td><td>${rank('A')}</td><td>A</td><td>—</td><td>v3</td><td>—</td></tr><tr><td>2025年 下期</td><td>${rank('A')}</td><td>S</td><td>S→A（理由あり）</td><td>v2</td><td>—</td></tr><tr><td>2025年 上期</td><td>${rank('A')}</td><td>A</td><td>—</td><td>v2</td><td>版2（訂正 1回）</td></tr></table>`,
+ REC.slice(0,4).map(r=>`<div class="rec ${r.t}"><div class="h">${r.d}・${H(r.h).name}・${r.v}・${r.by}</div>${r.x}</div>`).join(''),
+ `<table class="tbl"><tr><th>研修</th><th>日付</th><th>修了</th></tr><tr><td>清掃品質基準</td><td>2022-11-16</td><td><span class="tag t-ok">修了</span></td></tr><tr><td>安全衛生・コンプライアンス</td><td>2022-11-20</td><td><span class="tag t-ok">修了</span></td></tr><tr><td>ホテル接遇・報連相</td><td>2023-01-10</td><td><span class="tag t-ok">修了</span></td></tr><tr><td>チェッカー研修</td><td>2025-03-12</td><td><span class="tag t-ok">修了</span></td></tr></table>`,
+ `<p><b>やってみたい役割：</b>現場責任者、新人の先生</p><p><b>勤務できるホテル：</b>ホテルA、ホテルB、ホテルC</p><p><b>使える言語：</b>ミャンマー語、日本語（N2）</p><p><b>自由記述：</b>新しいホテルの立ち上げにも挑戦したいです。</p><p class="small muted">更新日 2026-09-14</p>`][ptab]}</div>
+<p class="small muted">※ 国籍・生年月日などの機微情報はこの画面に表示しません（人事の専用画面のみ）。この画面を開いたことは操作の履歴に記録されます。</p>`});
+
+/* ---------- S-19 組織ツリー ---------- */
+def('S-19','組織ツリー','責任者以上・人事・経営者','💻','P1',()=>`<div class="tree">
+<div class="node row"><b style="font-family:var(--serif);color:var(--brand)">PRIME CHANGE（架空データ）</b><span class="sp1"></span><span class="small muted">在籍 ${HOTELS.reduce((a,h)=>a+h.staff,0)}人</span></div>
+<div class="kids">${AREAS.map(a=>`<div class="node row"><b>${a.name}</b><span class="small muted">エリアマネージャー：${a.id==='AR1'?'（空席）':'小林 恵'}</span><span class="sp1"></span><span class="small">${HOTELS.filter(h=>h.area===a.id).reduce((x,h)=>x+h.staff,0)}人</span></div>
+ <div class="kids">${HOTELS.filter(h=>h.area===a.id).map(h=>{const es=EMP.filter(e=>e.hotel===h.id);return `<div class="node"><div class="row"><b>${h.name}</b><span class="small muted">責任者：${(es.find(e=>e.pos==='統括責任者')||{name:'—'}).name}</span><span class="sp1"></span><span class="small">主所属 ${h.staff}人 ＋ 兼務 ${EMP.filter(e=>e.sub.includes(h.id)).length}人</span></div>
+  <div class="row" style="margin-top:8px;gap:12px">${['統括責任者','副責任者','チーフ','チェッカー','メイド','パブリック'].map(p=>{const n=es.filter(e=>e.pos===p);return n.length?`<div><div class="small muted">${p}</div><div class="row" style="gap:3px">${n.map(e=>av(e.name,'sm')).join('')}</div></div>`:''}).join('')}<div><div class="small muted">ほか</div><span class="small">${h.staff-es.length}人</span></div></div></div>`}).join('')}</div>`).join('')}</div>
+<div class="alert info">部門やチームを含む詳しい組織図は第2段階（P2）です。</div></div>`);
+
+/* ---------- S-20 経営ダッシュボード ---------- */
+def('S-20','経営ダッシュボード','経営者・人事・エリア責任者','💻','P1',()=>`
+<div class="row" style="margin-bottom:12px"><span class="chip on">全社</span><span class="chip">東京エリア</span><span class="chip">神奈川エリア</span><span class="sp1"></span><span class="small muted">2026年12月3日時点・架空データ</span></div>
+<div class="grid g5" style="margin-bottom:14px">
+ <div class="kpi"><div class="l">在籍人数</div><div class="v">91</div><div class="d up">▲ 4（前月比）</div></div>
+ <div class="kpi"><div class="l">今月の入社／退職</div><div class="v">7 / 3</div><div class="d muted">純増 4</div></div>
+ <div class="kpi"><div class="l">離職率（年換算）</div><div class="v" style="color:var(--brand)">28%</div><div class="d up">▼ 3pt（前年比）</div></div>
+ <div class="kpi"><div class="l">定着率（入社3か月）</div><div class="v">82%</div><div class="d muted">1年：61%</div></div>
+ <div class="kpi"><div class="l">評価の進捗</div><div class="v">64%</div><div class="d muted">締切 2/25</div></div>
+</div>
+<div class="grid g3">
+ <div class="card"><h3>入社・退職の推移</h3><div class="cols">${[[5,2],[3,4],[6,3],[4,2],[8,5],[7,3]].map((x,i)=>`<div><div class="pair"><i style="height:${x[0]*11}px"></i><i style="height:${x[1]*11}px;background:#B5ADA6"></i></div>${7+i}月</div>`).join('')}</div><div class="row small" style="gap:12px;margin-top:6px"><span><i style="display:inline-block;width:10px;height:10px;background:var(--brand);border-radius:2px"></i> 入社</span><span><i style="display:inline-block;width:10px;height:10px;background:#B5ADA6;border-radius:2px"></i> 退職</span></div></div>
+ <div class="card"><h3>雇用形態の構成</h3><div class="row" style="gap:18px"><div class="donut" style="background:conic-gradient(var(--brand) 0 74%,#4E6E8E 74% 86%,#B5ADA6 86% 100%)"><b>91人</b></div><div class="legend"><span><i style="background:var(--brand)"></i>パート・アルバイト 67</span><span><i style="background:#4E6E8E"></i>契約社員 11</span><span><i style="background:#B5ADA6"></i>正社員 13</span></div></div></div>
+ <div class="card"><h3>総合ランクの分布（2026年 上期）</h3><div class="cols">${[['S',4],['A',22],['B',38],['C',9],['D',3]].map(x=>`<div><i style="height:${x[1]*2.4}px"></i>${x[0]}<br>${x[1]}</div>`).join('')}</div><p class="small muted" style="margin:6px 0 0">前期比：A ＋3、C −2</p></div>
+ <div class="card"><h3>ホテル別の人員</h3>${HOTELS.map(h=>`<div class="hbar"><span>${h.name}</span><div class="stack"><div style="width:${h.staff/24*70}%;background:var(--brand)">${h.staff}</div><div style="width:${(h.id==='H1'?3:1)/24*70}%;background:#E08A8A"></div></div><span class="small">${h.staff}</span></div>`).join('')}<p class="small muted">濃い色：主所属／薄い色：兼務</p></div>
+ <div class="card"><h3>技能の充足（必要人数に対して）</h3>${[['最終点検',12,15],['新人指導',8,14],['大浴場',3,4],['ホテルとの調整',6,7]].map(x=>`<div class="hbar"><span>${x[0]}</span><div class="bar" style="height:12px"><i style="width:${x[1]/x[2]*100}%;background:${x[1]/x[2]<.7?'var(--warn)':'var(--brand)'}"></i></div><span class="small">${x[1]}/${x[2]}</span></div>`).join('')}<div class="alert warn small">新人指導ができる人が不足（ホテルD・E）</div></div>
+ <div class="card"><h3>評価の分布（ホテル別）</h3><table class="tbl"><tr><th>ホテル</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>${HOTELS.map((h,i)=>`<tr><td>${h.name}</td>${i===4?'<td colspan="5" class="small muted">5人未満の区切りがあるため非表示</td>':[1,5,9,2,1].map(x=>`<td>${(x+i)%7}</td>`).join('')}</tr>`).join('')}</table></div>
+</div>
+<div class="alert info" style="margin-top:14px">経営者は個人の評価に移動できません（AC-12）。次世代リーダー・9ボックス・エンゲージメントは第2段階（P2）です。</div>`);
+
+/* ---------- S-21 評価の進み具合 ---------- */
+def('S-21','評価の進み具合','人事・各評価者','💻','P1',()=>`
+<div class="card" style="margin-bottom:14px"><h3>2026年 下期（2026/8/1〜2027/1/31）全体</h3>
+<div class="grid g5" style="text-align:center">${[['自己評価',82,'2/7'],['一次評価',64,'2/14'],['二次評価',38,'2/19'],['調整',0,'2/23'],['確定・開示',0,'2/25']].map(x=>`<div><div class="donut" style="margin:0 auto;width:96px;height:96px;background:conic-gradient(var(--brand) 0 ${x[1]}%,#EFEBE7 ${x[1]}% 100%)"><b style="font-size:16px">${x[1]}%</b></div><b>${x[0]}</b><div class="small muted">締切 ${x[2]}</div></div>`).join('')}</div></div>
+<div class="grid g2"><div class="card"><h3>ホテル別</h3><table class="tbl"><tr><th>ホテル</th><th>対象</th><th>自己</th><th>一次</th><th>二次</th><th>遅れ</th></tr>${HOTELS.map((h,i)=>`<tr><td>${h.name}</td><td>${h.staff-1}</td><td>${[90,85,70,80,75][i]}%</td><td>${[70,60,50,72,40][i]}%</td><td>${[50,40,20,45,10][i]}%</td><td>${i===4?'<span class="tag t-red">一次 7人</span>':i===2?'<span class="tag t-warn">自己 4人</span>':'—'}</td></tr>`).join('')}</table></div>
+<div class="card"><h3>期限が近い・遅れている人</h3>${[['高木 誠','一次評価 7人','あと 1日','t-red'],['プトリ リザ','自己評価','あと 3日','t-warn'],['ラマ スニタ','自己評価','あと 3日','t-warn'],['田中 健','一次評価 4人','あと 5日','t-gray']].map(x=>`<div class="erow" style="grid-template-columns:1fr 1fr auto"><div class="person">${av(x[0],'sm')}<b>${x[0]}</b></div><span class="small">${x[1]}</span><span class="tag ${x[3]}">${x[2]}</span></div>`).join('')}<p class="small muted">MVPの通知はシステム内だけ。声かけは今使っている連絡手段で行います（F-NTF-02）。</p></div></div>`);
+
+/* ---------- S-22 評価期間の設定・確定・開示 ---------- */
+def('S-22','評価期間の設定・確定・開示','人事','💻','P1',()=>`<div class="grid g2">
+<div class="card"><h3>評価期間</h3>
+ <div class="field"><label>名前</label><input value="2026年 下期"></div>
+ <div class="grid g2"><div class="field"><label>開始日</label><input type="date" value="2026-08-01"></div><div class="field"><label>終了日</label><input type="date" value="2027-01-31"></div></div>
+ <div class="field"><label>制度の版</label><select><option>v3（2026-02-01 から）</option></select></div>
+ <table class="tbl"><tr><th>工程</th><th>締切</th></tr>${[['自己評価','2027-02-07'],['一次評価','2027-02-14'],['二次評価','2027-02-19'],['調整','2027-02-23'],['確定・開示','2027-02-25'],['面談','2027-03-07']].map(x=>`<tr><td>${x[0]}</td><td><input type="date" value="${x[1]}" style="border:1px solid var(--line);border-radius:7px;padding:4px"></td></tr>`).join('')}</table>
+ <div class="alert warn" style="margin-top:12px">期間を開始すると、この期の制度の版（v3）が固定されます。期中の制度変更は翌期から適用されます。</div>
+ <div class="row"><span class="sp1"></span><button class="btn pri">期間を開始</button></div></div>
+<div class="card"><h3>対象者 <span class="tag t-gray">条件：期末に在籍・30日以上勤務</span></h3>
+ <div class="grid g3" style="margin-bottom:12px"><div class="kpi"><div class="l">通常の評価</div><div class="v">84</div></div><div class="kpi"><div class="l">お試し評価</div><div class="v">5</div></div><div class="kpi"><div class="l">対象外</div><div class="v">2</div></div></div>
+ <table class="tbl"><tr><th>対象者</th><th>勤務日数</th><th>区分</th></tr>${[[EMP[7],24,'お試し'],[EMP[13],28,'お試し'],[EMP[1],61,'通常'],[EMP[9],12,'対象外（休職）']].map(x=>`<tr><td>${person(x[0])}</td><td>${x[1]}日</td><td><select style="border:1px solid var(--line);border-radius:7px;padding:4px"><option>${x[2]}</option><option>通常</option><option>お試し</option><option>対象外</option></select></td></tr>`).join('')}</table>
+ <hr class="s"><h3>確定と開示</h3><div class="row"><span>確定済み 0 / 84</span><span class="sp1"></span><button class="btn dis">確定する</button><button class="btn dis">開示する</button></div><p class="small muted">調整の工程が終わると操作できます。開示の前に、評価者がプレビューで確認済みであることが必要です。</p></div></div>`);
+
+/* ---------- S-23 制度の設定 ---------- */
+let rtab=0;
+def('S-23','制度の設定','人事','💻','P1',()=>`<div class="row" style="margin-bottom:12px"><span class="tag t-red">編集中：v4（2027年 上期から）</span><span class="small muted">v3 は 2026年 下期で使用中のため変更できません</span><span class="sp1"></span><button class="btn">v3 と比べる</button><button class="btn pri">v4 を保存</button></div>
+<div class="tabs">${['評価項目','配分','ランクの目安','対象者の条件','翻訳'].map((t,i)=>`<span class="${rtab===i?'on':''}" onclick="rtab=${i};render()">${t}</span>`).join('')}</div>
+<div class="card">${[
+ `<table class="tbl"><tr><th>領域</th><th>項目</th><th>対象</th><th>段階1</th><th>段階3（できている）</th><th>段階4</th><th>訳文</th></tr>${VALUES.map((v,i)=>`<tr><td><span class="tag t-red">人間力</span></td><td><b>${v}</b></td><td>全員</td><td class="small muted">（未設定）</td><td class="small">${['指摘を次の客室から直した','破損に気づき報告し引き継いだ','独自の基準を確認し相談した','相手の話を聞きわかる言葉で伝えた','改善策を試し振り返った'][i]}</td><td class="small muted">（未設定）</td><td><span class="tag ${i<3?'t-ok':'t-warn'}">${i<3?'EN 承認済':'EN 未承認'}</span></td></tr>`).join('')}<tr><td><span class="tag t-info">職務行動</span></td><td><b>仕上がり</b></td><td>メイド・パブリック</td><td class="small muted">…</td><td class="small">客室の基準どおりに仕上げた</td><td class="small muted">…</td><td><span class="tag t-ok">EN 承認済</span></td></tr></table><button class="btn" style="margin-top:10px">＋ 項目を追加</button>`,
+ `<div style="max-width:520px">${[['現場スタッフ',60],['責任者以上',40]].map(x=>`<div class="field"><label>${x[0]}：人間力 ${x[1]}% ／ 職務行動 ${100-x[1]}%</label><input type="range" value="${x[1]}"></div>`).join('')}</div>`,
+ `<table class="tbl" style="max-width:520px"><tr><th>ランク</th><th>点数の目安</th></tr>${[['S','3.6 以上'],['A','3.0〜3.59'],['B','2.4〜2.99'],['C','1.8〜2.39'],['D','1.8 未満']].map(x=>`<tr><td>${rank(x[0])}</td><td><input value="${x[1]}" style="border:1px solid var(--line);border-radius:7px;padding:4px"></td></tr>`).join('')}</table><p class="small muted">目安です。総合ランクは評価者が決めます。</p>`,
+ `<div style="max-width:520px"><div class="field"><label>その期に必要な勤務日数</label><input value="30"></div><div class="field"><label>「根拠が少ない」と警告する記録の件数</label><input value="3"></div><div class="field"><label>訂正依頼の受付期間（開示から）</label><input value="14 日"></div></div>`,
+ `<table class="tbl"><tr><th>キー</th><th>日本語（原文）</th><th>English</th><th>状態</th></tr>${[['value.sunao','素直','Openness','承認済'],['value.seijitsu','誠実','Integrity','承認済'],['value.kenkyo','謙虚','Humility','承認済'],['value.sonkei','尊敬','Respect','未承認'],['value.maemuki','横を向かず、前を向く。','Look ahead, not sideways.','未承認']].map(x=>`<tr><td class="small muted">${x[0]}</td><td>${x[1]}</td><td><input value="${x[2]}" style="border:1px solid var(--line);border-radius:7px;padding:4px;width:100%"></td><td><span class="tag ${x[3]==='承認済'?'t-ok':'t-warn'}">${x[3]}</span></td></tr>`).join('')}</table>`][rtab]}</div>`);
+
+/* ---------- S-24 技能の一覧・必要技能 ---------- */
+def('S-24','技能の一覧・ポジションの必要技能','人事・現場責任者','💻','P1',()=>{const pos=['メイド','チェッカー','チーフ','統括責任者'];const req=[[2,2,2,2,0,0,0,0,0],[3,3,2,2,2,0,0,1,0],[3,3,3,3,2,1,0,2,1],[3,3,3,3,3,2,1,3,3]];return `<div class="grid g2">
+<div class="card"><h3>技能の一覧</h3><div class="tabs"><span class="on">全社共通（${SKILLS.length}）</span><span>ホテル独自（7）</span></div>
+<table class="tbl"><tr><th>技能</th><th>分類</th><th>English</th><th>状態</th></tr>${SKILLS.map((s,i)=>`<tr><td>${s}</td><td class="small">${i<4?'客室清掃':i<7?'点検・共用':'管理・育成'}</td><td class="small muted">${['Bed making','Bathroom','Check-out cleaning','Stay cleaning','Final inspection','Public area','Large bath','Training newcomers','Hotel liaison'][i]}</td><td><span class="tag t-ok">有効</span></td></tr>`).join('')}</table><button class="btn" style="margin-top:10px">＋ 技能を追加</button></div>
+<div class="card"><h3>ポジションごとの必要技能 <span class="tag t-gray">制度 v3</span></h3><div class="scroll" style="overflow:auto"><table class="tbl heat"><tr><th>技能</th>${pos.map(p=>`<th>${p}</th>`).join('')}</tr>${SKILLS.map((s,i)=>`<tr><td>${s}</td>${req.map(r=>`<td class="c">${r[i]?sk(r[i]):'<span class="muted">—</span>'}</td>`).join('')}</tr>`).join('')}</table></div></div></div>`});
+
+/* ---------- S-25 訂正依頼の処理 ---------- */
+def('S-25','訂正依頼の処理','一次評価者・人事','💻','P1',()=>`<div class="grid g2">
+<div class="card"><h3>訂正依頼（3件）</h3>${[[EMP[9],'2027-02-27','一次確認待ち','t-warn'],[EMP[4],'2027-02-26','人事の判断待ち','t-info'],[EMP[1],'2027-02-26','回答済み','t-ok']].map(x=>`<div class="erow" style="grid-template-columns:1fr auto auto">${person(x[0])}<span class="small muted">${x[1]}</span><span class="tag ${x[3]}">${x[2]}</span></div>`).join('')}</div>
+<div class="card"><h3>${EMP[9].name} さんの依頼</h3>${evalSteps(6)}
+ <div class="alert red"><b>本人の理由：</b>「時間内の引き渡し」が1でしたが、遅れた日は新人の指導をしていました。</div>
+ <div class="row" style="margin-bottom:10px"><span>現在：時間内の引き渡し <b>1</b>・総合 ${rank('C')}</span></div>
+ <div class="field"><label>一次評価者の確認（田中 健）</label><textarea>シフト表を確認。11/27は新人2名の指導を担当していた。段階2が妥当と考える。</textarea></div>
+ <div class="field"><label>人事の判断</label><select><option>訂正する（新しい版を作る）</option><option>訂正しない</option></select></div>
+ <div class="field"><label>結果の理由（本人に通知されます・必須）</label><textarea>新人指導を担当していた事実を確認しました。「時間内の引き渡し」を2に訂正し、総合はBになります。</textarea></div>
+ <div class="row"><span class="sp1"></span><button class="btn pri" onclick="toast('版2を作成し、本人に通知しました')">判断を確定</button></div></div></div>`);
+
+/* ---------- S-26 従業員の登録・異動・退職 ---------- */
+let etab=1;
+def('S-26','従業員の登録・異動・退職','人事','💻','P1',()=>`<div class="tabs">${['新しく登録','異動','退職'].map((t,i)=>`<span class="${etab===i?'on':''}" onclick="etab=${i};render()">${t}</span>`).join('')}</div>
+<div class="card" style="max-width:860px">${[
+ `<div class="grid g2"><div class="field"><label>氏名</label><input placeholder="例：山田 太郎"></div><div class="field"><label>氏名（ローマ字）</label><input placeholder="Yamada Taro"></div><div class="field"><label>入社日</label><input type="date"></div><div class="field"><label>主所属ホテル</label><select>${HOTELS.map(h=>`<option>${h.name}</option>`)}</select></div><div class="field"><label>ポジション</label><select><option>メイド</option><option>チェッカー</option><option>研修中</option></select></div><div class="field"><label>雇用形態</label><select><option>パート・アルバイト</option><option>契約社員</option><option>正社員</option></select></div><div class="field"><label>給与の形</label><select><option>時給</option><option>歩合</option><option>時給＋歩合</option><option>月給</option></select></div><div class="field"><label>旧社員番号（任意）</label><input></div></div><div class="alert info">従業員番号はシステムが自動で発行します（例：E0117）。国籍・生年月日などは別の画面で人事だけが登録します。</div><div class="row"><span class="sp1"></span><button class="btn pri">登録</button></div>`,
+ `<div class="row" style="margin-bottom:12px">${person(EMP[2])}<span class="sp1"></span><span class="small muted">現在：ホテルA・チェッカー</span></div><div class="grid g2"><div class="field"><label>異動日</label><input type="date" value="2027-01-01"></div><div class="field"><label>新しい主所属</label><select><option>ホテルD</option></select></div><div class="field"><label>新しいポジション</label><select><option>チーフ</option></select></div><div class="field"><label>兼務・応援先</label><select><option>なし</option>${HOTELS.map(h=>`<option>${h.name}</option>`)}</select></div></div><div class="field"><label>引き継ぎコメント（異動前の責任者：佐藤 結衣）<span style="color:var(--brand)">＊必須</span></label><textarea placeholder="強み・課題・進行中の育成計画など"></textarea></div><div class="alert warn">引き継ぎコメントがないと異動を登録できません。異動日に閲覧範囲が切り替わり、前の評価者は今後の評価を見られなくなります。</div><div class="row"><span class="sp1"></span><button class="btn dis">異動を登録</button></div>`,
+ `<div class="row" style="margin-bottom:12px">${person(EMP[13])}</div><div class="grid g2"><div class="field"><label>退職日</label><input type="date" value="2027-01-15"></div><div class="field"><label>退職の理由（集計用）</label><select><option>自己都合（学業）</option><option>自己都合（帰国）</option><option>自己都合（転職）</option><option>その他</option></select></div></div><div class="alert info">退職日の翌日にログインできなくなります。記録は保存期間（評価結果：退職後5年／記録：退職後3年）まで残り、その後匿名化されます。</div><div class="row"><span class="sp1"></span><button class="btn pri">退職を登録</button></div>`][etab]}</div>`);
+
+/* ---------- S-27 組織と担当者の管理 ---------- */
+def('S-27','組織（エリア・ホテル）と担当者の管理','人事','💻','P1',()=>`<div class="card"><div class="row" style="margin-bottom:10px"><h3 style="margin:0" class="sp1">ホテルと担当者</h3><button class="btn">＋ エリア</button><button class="btn pri">＋ ホテル（立ち上げ）</button></div>
+<table class="tbl"><tr><th>ホテル</th><th>エリア</th><th>開始日</th><th>現場責任者</th><th>マネージャー</th><th>エリアマネージャー</th><th>状態</th></tr>${HOTELS.map((h,i)=>`<tr><td><b>${h.name}</b></td><td>${AREAS.find(a=>a.id===h.area).name}</td><td>${['2019-06-01','2020-04-01','2021-10-01','2022-07-01','2025-07-01'][i]}</td><td>${['佐藤 結衣','田中 健','田中 健（兼）','鈴木 花子（副）','高木 誠'][i]}</td><td>${i<3?'山本 翔':'—'}</td><td>${i<3?'<span class="tag t-warn">空席</span>':'小林 恵'}</td><td><span class="tag t-ok">稼働中</span></td></tr>`).join('')}<tr><td><b>ホテルF</b></td><td>神奈川エリア</td><td>2027-04-01</td><td class="muted">未定</td><td class="muted">未定</td><td>小林 恵</td><td><span class="tag t-info">立ち上げ準備</span></td></tr></table></div>`);
+
+/* ---------- S-28 権限の管理 ---------- */
+def('S-28','権限の管理','人事','💻','P1',()=>`<div class="card"><div class="row" style="margin-bottom:10px"><h3 style="margin:0" class="sp1">役割の付与（範囲付き）</h3><input placeholder="🔍 名前で検索" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px"><button class="btn pri">＋ 役割を付与</button></div>
+<table class="tbl"><tr><th>利用者</th><th>システム上の役割</th><th>範囲</th><th>開始</th><th>終了</th><th></th></tr>${[[EMP[3],'現場責任者','ホテルA','2024-04-01',''],[EMP[3],'本人','—','2019-06-01',''],[EMP[2],'記録者','ホテルA','2025-04-01',''],[EMP[14],'複数ホテル責任者','ホテルA・B・C','2023-04-01',''],[EMP[15],'エリア責任者','神奈川エリア','2024-10-01',''],[EMP[6],'現場責任者','ホテルC','2026-06-01','2027-03-31']].map(x=>`<tr><td>${person(x[0])}</td><td><span class="tag t-red">${x[1]}</span></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]||'<span class="muted">—</span>'}</td><td><button class="btn sm">解除</button></td></tr>`).join('')}</table>
+<div class="alert info" style="margin-top:12px">役職名・業務上の役割・システムの権限は別々に設定します。付与と解除はすべて操作の履歴に残ります。権限はサーバー側で「役割 × 範囲 × 評価の工程」によって判定します。</div></div>`);
+
+/* ---------- S-29 操作の履歴 ---------- */
+def('S-29','操作の履歴','人事','💻','P1',()=>`<div class="fbar"><b>絞り込み</b><input type="date" value="2026-12-03"><select><option>操作（すべて）</option><option>作成</option><option>変更</option><option>削除</option><option>閲覧</option><option>ログイン</option></select><input placeholder="操作した人"><input placeholder="対象"><span class="sp1"></span><button class="btn sm">CSV</button></div>
+<div class="card"><table class="tbl"><tr><th>日時</th><th>操作した人</th><th>操作</th><th>対象</th><th>変更前 → 変更後</th><th>接続元</th></tr>${[['12/03 10:42','佐藤 結衣','閲覧','評価シート：シュレスタ ビカス','—','ホテルA 端末'],['12/03 10:38','マウン ミン','作成','行動記録 #20481','—','スマホ'],['12/03 09:55','小林 恵','変更','評価シート：サントス マリア','調整ランク A → B（理由あり）','本社'],['12/03 09:12','人事 担当','変更','役割の付与：田中 健','終了日 — → 2027-03-31','本社'],['12/02 18:20','ウィン テッ','ログイン','—','失敗（PIN 3回目）','スマホ'],['12/02 17:03','人事 担当','削除','行動記録 #20377（訂正）','本文の誤記 → 取り消し','本社']].map(x=>`<tr><td class="small">${x[0]}</td><td>${x[1]}</td><td><span class="tag ${x[2]==='閲覧'?'t-info':x[2]==='削除'?'t-red':x[2]==='ログイン'?'t-warn':'t-gray'}">${x[2]}</span></td><td>${x[3]}</td><td class="small">${x[4]}</td><td class="small muted">${x[5]}</td></tr>`).join('')}</table><p class="small muted">操作の履歴は追記だけで、変更・削除できません（N-09）。</p></div>`);
+
+/* ---------- S-30 昇格の候補 ---------- */
+def('S-30','昇格の候補','人事','💻','P1',()=>`<div class="fbar"><b>条件</b><span class="chip on">目標：チェッカー</span><span class="chip on">必要技能を満たす</span><span class="chip on">総合ランク A 以上</span><span class="chip on">本人が希望</span><span class="sp1"></span><button class="btn sm">条件を編集</button></div>
+<div class="grid g3">${[[EMP[0],'チェッカー',4,5],[EMP[11],'チェッカー',3,5],[EMP[5],'統括責任者',6,6]].map(x=>`<div class="pcard"><div class="row">${av(x[0].name)}<div class="sp1"><b>${x[0].name}</b><div class="small muted">${x[0].pos} → <b style="color:var(--brand)">${x[1]}</b></div></div>${rank(x[0].rank)}</div>
+<div class="small">必要技能 ${x[2]} / ${x[3]}</div><div class="bar"><i style="width:${x[2]/x[3]*100}%"></i></div>
+<div class="small">${x[2]===x[3]?'<span style="color:var(--ok)">✓ すべて満たしています</span>':'<span style="color:var(--warn)">未確認：最終点検（申請中）</span>'}</div>
+<div class="small muted">本人の希望：${x[1]}（2026-10-02 更新）</div></div>`).join('')}</div>
+<div class="alert info" style="margin-top:14px">一覧は判断の材料です。昇格を決めるのは権限を持つ人です（自動で昇格・昇給はしません）。</div>`);
+
+/* ---------- S-31 CSV書き出し ---------- */
+def('S-31','CSV書き出し','人事','💻','P1',()=>`<div class="card" style="max-width:720px"><h3>評価結果の書き出し</h3>
+<div class="grid g2"><div class="field"><label>評価期間</label><select><option>2026年 上期（確定済み）</option></select></div><div class="field"><label>範囲</label><select><option>全社</option>${AREAS.map(a=>`<option>${a.name}</option>`)}</select></div></div>
+<div class="field"><label>項目</label><div class="row" style="gap:6px">${['従業員番号','氏名','主所属','ポジション','雇用形態','総合ランク','項目ごとの段階','確定日','訂正の有無'].map((x,i)=>`<span class="chip ${i<7?'on':''}">${x}</span>`).join('')}</div></div>
+<div class="alert warn">管理者用メモ・機微情報（国籍など）は書き出せません。書き出したことは操作の履歴に残ります。</div>
+<div class="row"><span class="small muted">プレビュー：84行</span><span class="sp1"></span><button class="btn pri" onclick="toast('CSVを作成しました（モック）')">CSVを書き出す</button></div></div>`);
+
+/* ---------- S-32 通知の一覧 ---------- */
+def('S-32','通知の一覧','全員','📱💻','P1',()=>`<div class="phones">${phone('おしらせ',`${[['👏','いいね が とどきました','マウン ミン：誠実','12/02',1],['👏','いいね が とどきました','品質管理部：素直','12/01',1],['📝','じぶんの ひょうかを かいてください','しめきり 2/7','12/01',1],['🧹','スキルが みとめられました','ベッドメイク：一人でできる','11/20',0],['📄','ひょうかの けっかが でました','2026年 上期','08/25',0]].map(n=>`<div class="todo" style="${n[4]?'border-color:#EFCFCD;background:var(--brand-t)':''}"><div class="ic">${n[0]}</div><div class="sp1"><b>${n[1]}</b><small>${n[2]}・${n[3]}</small></div>${n[4]?'<span class="tag t-red">NEW</span>':''}</div>`).join('')}`,3)}
+${memo('この画面のポイント',['F-NTF-01：MVPはシステム内の通知だけ','LINE WORKS 通知は第2段階（本文に評価の内容を書かない）'])}</div>`);
+
+/* ---------- S-33 CSV取り込み・名寄せ ---------- */
+def('S-33','従業員台帳のCSV取り込み・名寄せ','人事','💻','P1.5',()=>`${`<div class="steps">${['ファイル','項目の対応','区分の変換','名寄せ','確認・取り込み'].map((s,i)=>`<div class="${i<3?'done':i===3?'cur':''}">${s}</div>`).join('')}</div>`}
+<div class="grid g2"><div class="card"><h3>区分の変換表（旧 → 新）</h3><table class="tbl"><tr><th>ホテル</th><th>旧の値</th><th>ポジション</th><th>雇用形態</th><th>給与の形</th></tr>${[['ホテルA','7.メイド(時給)','メイド','パート・アルバイト','時給'],['ホテルA','8.メイド(歩合)','メイド','パート・アルバイト','歩合'],['ホテルD','11.特定技能','メイド','契約社員','時給'],['ホテルC','6.研修中','研修中','パート・アルバイト','時給']].map(x=>`<tr>${x.map((y,i)=>`<td class="${i===1?'small muted':''}">${y}</td>`).join('')}</tr>`).join('')}</table><p class="small muted">「特定技能」は人事だけが見る区分に振り分けます。</p></div>
+<div class="card"><h3>名寄せの確認（12件）</h3>${[['シュレスタ','シュレスタ ビカス','ホテルA・B に同名',.92],['タパ','タパ アニタ／タパ スミタ','同姓の別人の可能性',.48],['マリア','サントス マリア','呼び名と氏名',.81]].map(x=>`<div class="rec"><div class="row"><b class="sp1">「${x[0]}」</b><span class="tag ${x[3]>.8?'t-ok':'t-warn'}">一致度 ${Math.round(x[3]*100)}%</span></div><div class="small">候補：${x[1]}</div><div class="small muted">${x[2]}</div><div class="row" style="margin-top:6px"><button class="btn sm">同じ人</button><button class="btn sm">別の人</button><button class="btn sm">保留</button></div></div>`).join('')}</div></div>`);
+
+/* ---------- S-34 PINの発行・ロック解除 ---------- */
+def('S-34','PINの発行・ロックの解除','責任者・人事','📱💻','P1.5',()=>`<div class="grid g2"><div class="card"><h3>ロック中（1人）</h3><div class="erow" style="grid-template-columns:1fr auto auto">${person(EMP[9])}<span class="tag t-red">5回失敗</span><button class="btn sm pri" onclick="toast('ロックを解除しました')">解除</button></div></div>
+<div class="card"><h3>仮のPINを発行</h3><div class="row" style="margin-bottom:10px">${person(EMP[7])}</div><div style="font-family:ui-monospace,Menlo,monospace;font-size:34px;letter-spacing:.4em;text-align:center;background:#FAF8F6;border-radius:12px;padding:14px">4 8 2 7</div><p class="small muted">本人に直接伝えてください。初回ログイン時に本人が変更します。この画面を閉じると再表示できません。</p><div class="row"><span class="sp1"></span><button class="btn pri">発行する</button></div></div></div>`);
+
+/* =========================================================
+   画面の切り替え
+   ========================================================= */
+let cur='S-02';
+function go(id){cur=id;location.hash=id;render();document.querySelector('.main').scrollTop=0}
+function render(){
+ const s=S[cur];
+ $('#side').innerHTML=`<div class="brand"><img class="brand-logo" src="assets/prime-change-logo.png" alt="PRIME CHANGE"><small>UIデザインモック・全34画面</small></div>`+
+  MENU.map(([g,ids])=>`<div class="grp">${g}</div>`+ids.map(id=>`<a href="#${id}" class="${id===cur?'on':''}" onclick="event.preventDefault();go('${id}')"><span class="sid">${id}</span>${S[id].name}<span class="dv">${S[id].dev}</span></a>`).join('')).join('');
+ $('#topId').textContent=s.id;$('#topTitle').textContent=s.name;
+ $('#topDev').textContent=s.dev+' '+s.ph;
+ $('#topWho').innerHTML=`<span>表示中の利用者：<b>${s.user}</b></span>`;
+ $('#view').innerHTML=`<div class="note"><b>${s.id}</b> 主な利用者：${s.user}　主な端末：${s.dev}　優先度：<span class="tag ${s.ph==='P1'?'t-red':'t-warn'}">${s.ph}</span><span class="sp1"></span><span class="muted">架空のデータで表示しています。ボタンの多くは見た目の確認用です。</span></div>`+s.fn();
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S[h]&&h!==cur){cur=h;render()}});
+const h0=location.hash.slice(1);if(S[h0])cur=h0;
+render();
+</script>
+</body>
+</html>
